@@ -60,14 +60,14 @@ function mark(n){
     if(autoTravel||r.bottom<0||r.top>innerHeight)active.blur();
   }
   section=n;
-  const page=n<2?n:n<10?2:n===10?3:4;
+  const page=n<2?n:n<10?2:n-7;
   links.forEach((l,i)=>{if(i===page)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');});
   header.dataset.area=sections[n].id;
   progress();
 }
 function progress(){
   const n=section===0?0:section===1?room+1:section+3;
-  $('.progress-gold i').style.transform='scaleX('+n/14+')';
+  $('.progress-gold i').style.transform='scaleX('+n/(sections.length+2)+')';
 }
 function showSection(n){
   const target=sections[n];

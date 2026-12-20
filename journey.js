@@ -36,7 +36,7 @@ const objectNotes={
 };
 // Four WebGL contexts at most: globe, hall and two reusable displays for all nine further scenes.
 function setupJourney(){
-  const pool=[],final=sections.length-1;
+  const pool=[],final=sections.findIndex(el=>el.id==='compass');
   const zoom=$('#sceneZoom');
   const data=readings.map((d,i)=>({...d,b:exhibits[i>>1][i%2?'world':'local'],hall:exhibits[i>>1]}));
   const records=new Map(),light=atmosphere();
